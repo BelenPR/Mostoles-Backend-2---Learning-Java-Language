@@ -2,6 +2,8 @@
  *  objetos de tipo Persona, ya que la clase es tanto una plantilla, como un tipo de dato */
 package com.example;
 
+import java.util.Objects;
+
 public class Persona {
 	/*Propiedades, variables miembros de la clase, campos de la clase y atributos son 4 formas diferentes de referirse a lo mismo.
 	 * Es lo que caracteriza al futuro objeto que vamos a crear a partir de esta plantilla*/
@@ -34,6 +36,40 @@ public class Persona {
 		super();
 		this.nombre = nombre;
 		this.estatura = estatura;
+	}
+
+
+	/*Estos 3 métodos son métodos que se encuentran en la clase Object (todas las clases heredan de Object). 
+	 * Si una clase (en este caso Persona) no tiene estos métodos, se llaman a los de la clase Object, que 
+	 * no los maneja igual. Por eso, cuando queremos ver o comparar el contenido de 2 instancias de una clase 
+	 * (En este caso si queremos ver el nombre y estarura de una persona o compararlos con la de otra), debemos
+	 * sobreescribir estos métodos adaptándolos a lo que queremos que hagan en nuestra clase, tal como se
+	 * muestra a continuación:*/
+	@Override
+	public String toString() {
+		return "Persona [nombre=" + nombre + ", estatura=" + estatura + "]";
+	}
+
+
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(Double.valueOf(estatura), nombre);
+	}
+
+
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Persona other = (Persona) obj;
+		return Double.doubleToLongBits(estatura) == Double.doubleToLongBits(other.estatura)
+				&& Objects.equals(nombre, other.nombre);
 	}
 	
 	
