@@ -7,6 +7,7 @@ import java.util.Objects;
 public class Persona {
 	/*Propiedades, variables miembros de la clase, campos de la clase y atributos son 4 formas diferentes de referirse a lo mismo.
 	 * Es lo que caracteriza al futuro objeto que vamos a crear a partir de esta plantilla*/
+	/*El modificador de acceso de los siguientes campos/variables miembro/propiedades/atributos es "Privado del paquete" */
 	String nombre;
 	String primerApellido;
 	String segundoApellido;
